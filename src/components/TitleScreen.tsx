@@ -192,29 +192,34 @@ export function TitleScreen({
 
               {/* Interactive Fanned Dog-Eared Preview Chits of Selected Topic */}
               <div
-                className="title-home-chits mt-[clamp(0.45rem,1.6dvh,1.1rem)] flex items-end justify-center -space-x-2 sm:-space-x-1.5"
+                className="title-home-chits mt-[clamp(0.45rem,1.6dvh,1.1rem)] pb-2 flex items-end justify-center -space-x-1 sm:space-x-0 sm:gap-2"
                 aria-label={`Preview chits for ${selectedTopic.title}`}
               >
                 {selectedTopic.items.map((item, idx) => {
                   const rot = PREVIEW_FAN_ANGLES[idx] ?? 0;
-                  const y = Math.abs(idx - 1.5) * 4;
+                  const y = Math.abs(idx - 1.5) * 3.5;
                   return (
                     <div
                       key={item.id}
-                      style={{ transform: `translateY(${y}px) rotate(${rot}deg)` }}
-                      className="title-home-chit chit-paper chit-dog-ear w-[70px] h-[94px] sm:w-[92px] sm:h-[120px] rounded-xl border-2 border-stone-900 p-1.5 sm:p-2 flex flex-col items-center justify-between hover:-translate-y-2 hover:rotate-0 hover:z-20 cursor-default select-none transition-transform"
+                      style={
+                        {
+                          '--chit-y': `${y}px`,
+                          '--chit-rot': `${rot}deg`,
+                        } as React.CSSProperties
+                      }
+                      className="title-home-chit chit-paper chit-dog-ear w-[74px] h-[98px] sm:w-[92px] sm:h-[118px] rounded-xl border-2 border-stone-900 px-1.5 py-1.5 sm:px-2 sm:py-2 flex flex-col items-center justify-between gap-0.5 cursor-default select-none overflow-hidden"
                     >
-                      <span className="font-mono text-[9.5px] font-semibold leading-none text-stone-400 self-start">
+                      <span className="shrink-0 font-mono text-[9px] sm:text-[9.5px] font-semibold leading-none text-stone-400 self-start">
                         0{idx + 1}
                       </span>
                       <CardArtworkVisual
                         item={item}
                         deskTheme={deskTheme}
-                        sizeClass="w-[48px] h-[48px] sm:w-[68px] sm:h-[68px]"
-                        fallbackSizeClass="w-[46px] h-[46px] sm:w-[64px] sm:h-[64px]"
+                        sizeClass="title-home-chit-art flex-1 min-h-0 w-full max-w-[50px] max-h-[50px] sm:max-w-[62px] sm:max-h-[62px]"
+                        fallbackSizeClass="title-home-chit-art flex-1 min-h-0 w-[44px] h-[44px] sm:w-[56px] sm:h-[56px] max-w-full max-h-full"
                       />
                       <span
-                        className="font-hand font-semibold text-[10.5px] sm:text-[12.5px] leading-tight truncate w-full text-center"
+                        className="shrink-0 font-hand font-semibold text-[10px] sm:text-[11.5px] tracking-[-0.01em] leading-tight truncate w-full text-center"
                         style={{ color: '#1C1917' }}
                       >
                         {item.label}

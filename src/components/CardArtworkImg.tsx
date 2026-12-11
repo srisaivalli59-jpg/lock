@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { DeskTheme } from '../utils/themeStorage';
 import {
   type ArtworkItemDescriptor,
@@ -25,7 +25,7 @@ interface CardArtworkVisualProps {
  * Renders watercolor PNG artwork with on-demand dynamic lazy loading, `decoding="async"`,
  * lightweight warm-paper shimmer placeholder while loading, and clean `mix-blend-multiply`
  * onto guaranteed light-parchment card faces across all themes.
- * Falls back immediately to `TopicIconSvg` for Colors splashes and Custom Topic ink badges.
+ * Falls back immediately to `TopicIconSvg` for Colors splashes, Custom Topic ink badges, or load failures.
  */
 export function CardArtworkVisual({
   item,
@@ -43,6 +43,8 @@ export function CardArtworkVisual({
   const hasRaster = hasCardArtworkAsset(item);
   const [url, setUrl] = useState<string | null>(() => getCardArtworkUrl(item));
   const [decodedUrl, setDecodedUrl] = useState<string | null>(() => getCardArtworkUrl(item));
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     const sync = () => {
@@ -62,7 +64,15 @@ export function CardArtworkVisual({
     return unsub;
   }, [hasRaster, item.id, item.itemId, item.iconKey, item.label]);
 
-  if (!hasRaster) {
+  useEffect(() => {
+    if (!url) return;
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setDecodedUrl(url);
+    }
+  }, [url]);
+
+  if (!hasRaster || (url && failedUrl === url)) {
     return (
       <TopicIconSvg
         iconKey={item.iconKey ?? 'custom-star'}
@@ -86,6 +96,7 @@ export function CardArtworkVisual({
       )}
       {url && (
         <img
+          ref={imgRef}
           src={url}
           alt={decorative ? '' : alt ?? item.label ?? ''}
           aria-hidden={decorative ? true : undefined}
@@ -93,7 +104,8 @@ export function CardArtworkVisual({
           referrerPolicy="no-referrer"
           draggable={false}
           onLoad={() => setDecodedUrl(url)}
-          className={`w-full h-full object-contain pointer-events-none select-none mix-blend-multiply transition-opacity duration-150 ${
+          onError={() => setFailedUrl(url)}
+          className={`w-full h-full max-w-full max-h-full object-contain pointer-events-none select-none mix-blend-multiply transition-opacity duration-150 ${
             isReady ? 'opacity-100' : 'opacity-0'
           }`}
         />

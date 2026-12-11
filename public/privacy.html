@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — LOCK! – 16 Parchi Thap</title>
+    <meta
+      name="description"
+      content="Privacy Policy for LOCK! – 16 Parchi Thap. Local-first offline notebook game with zero ad tracking."
+    />
+    <style>
+      :root {
+        --bg: #f4f0e6;
+        --paper: #fdfcf7;
+        --ink: #1c1917;
+        --ink-muted: #57534e;
+        --crimson: #b91c1c;
+        --rule: rgba(96, 165, 250, 0.28);
+        --margin: rgba(244, 114, 182, 0.55);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.65;
+      }
+
+      .page-wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 28px 16px 48px;
+      }
+
+      .notebook-sheet {
+        position: relative;
+        background-color: var(--paper);
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          var(--rule) 31px,
+          var(--rule) 32px
+        );
+        border: 3px solid var(--ink);
+        border-radius: 16px;
+        box-shadow: 6px 6px 0 var(--ink);
+        padding: 28px 24px 32px 46px;
+        overflow: hidden;
+      }
+
+      .notebook-sheet::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 28px;
+        width: 2px;
+        background-color: var(--margin);
+      }
+
+      @media (min-width: 640px) {
+        .notebook-sheet {
+          padding: 36px 40px 40px 68px;
+        }
+        .notebook-sheet::before {
+          left: 44px;
+        }
+      }
+
+      .badge {
+        display: inline-block;
+        background-color: #fef3c7;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        padding: 4px 10px;
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 12px 0 4px;
+        font-size: clamp(1.7rem, 4vw, 2.3rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 0 0 18px;
+        color: var(--ink-muted);
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      .divider {
+        border: 0;
+        border-top: 2px dashed rgba(28, 25, 23, 0.25);
+        margin: 20px 0;
+      }
+
+      section {
+        margin-bottom: 22px;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+
+      p {
+        margin: 0 0 10px;
+        font-size: 0.97rem;
+      }
+
+      ul {
+        margin: 8px 0 12px;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 6px;
+        font-size: 0.96rem;
+      }
+
+      .highlight-box {
+        background-color: #fef9c3;
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin: 16px 0 22px;
+      }
+
+      .highlight-box strong {
+        color: var(--crimson);
+      }
+
+      .contact-card {
+        background-color: #e0f2fe;
+        border: 2px solid var(--ink);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+
+      .mono {
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .footer-row {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 2px dashed rgba(28, 25, 23, 0.25);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      .back-btn {
+        display: inline-block;
+        background-color: var(--ink);
+        color: #fef3c7;
+        text-decoration: none;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 12px;
+        border: 2px solid var(--ink);
+      }
+
+      .back-btn:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrap">
+      <article class="notebook-sheet">
+        <span class="badge">Privacy Policy</span>
+        <h1>LOCK! &ndash; 16 Parchi Thap</h1>
+        <p class="subtitle">Last updated: December 9, 2026 &middot; Version 1.0</p>
+
+        <div class="highlight-box">
+          <strong>Plain-English Summary:</strong> LOCK! &ndash; 16 Parchi Thap is designed to play
+          offline right on your device. In v1.0, your game progress is stored strictly in local
+          device storage and is never sold, rented, or shared with third parties.
+        </div>
+
+        <hr class="divider" />
+
+        <section>
+          <h2>1. Local Storage Only (v1.0)</h2>
+          <p>
+            All gameplay progress and preferences &mdash; including XP, player level, win streaks,
+            unlocked Teacher&rsquo;s Stamps, Solo Speed-Run personal bests, locally created Custom
+            Topics, avatar/title selections, theme choices, and accessibility/audio toggles &mdash;
+            are saved strictly on your own device using standard browser/WebView local storage.
+          </p>
+          <p>
+            This data stays on your device, is never transmitted to external marketing servers, and
+            is never sold or shared with third parties. You can clear it at any time by clearing the
+            app&rsquo;s storage in your device settings.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Zero Invasive Permissions &amp; No Ad Tracking</h2>
+          <ul>
+            <li><strong>No third-party ad SDKs</strong> or cross-app behavioral tracking.</li>
+            <li><strong>No location tracking</strong> (no GPS or coarse location access).</li>
+            <li><strong>No contacts, camera, or microphone access.</strong></li>
+            <li>
+              <strong>No mandatory account sign-up</strong> or collection of personal identity data
+              (such as phone numbers, home addresses, or payment details).
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Online Rooms (When Enabled)</h2>
+          <p>
+            When Online Room multiplayer servers are enabled in future releases (v1.1+), temporary
+            4-digit room codes, curated topic selections, and user-chosen display nicknames are
+            processed solely in memory to coordinate active matches and are automatically deleted
+            after the session ends or expires due to inactivity.
+          </p>
+          <p>
+            To keep multiplayer safe for all ages, Online Rooms restrict topics exclusively to the 8
+            curated built-in packs (custom topics remain strictly local), disallow free-text chat
+            in favor of preset doodle reactions, and automatically sanitize display nicknames.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Children&rsquo;s Privacy</h2>
+          <p>
+            LOCK! &ndash; 16 Parchi Thap does not knowingly collect personally identifiable
+            information from children or adults. If you believe any information was shared in error,
+            please contact us and we will promptly address it.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Contact Us</h2>
+          <div class="contact-card">
+            <p style="margin-bottom: 6px;">
+              Questions or privacy requests regarding <strong>LOCK! &ndash; 16 Parchi Thap</strong>?
+              Reach our support desk at:
+            </p>
+            <p class="mono" style="margin: 0;">REPLACE_WITH_YOUR_SUPPORT_EMAIL@gmail.com</p>
+          </div>
+        </section>
+
+        <div class="footer-row">
+          <span>&copy; 2026 LOCK! &ndash; 16 Parchi Thap</span>
+          <a class="back-btn" href="/">Back to LOCK!</a>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

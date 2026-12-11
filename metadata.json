@@ -1,0 +1,6 @@
+{
+  "name": "LOCK!",
+  "description": "A tactile Notebook Nostalgia 4-chit passing game inspired by 16 Parchi Thap, with Vs. Bots, Solo Speed-Run, and Online Multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,185 @@
+{
+  "applets": [{
+    "lastAccessTime": "2026-12-06T07:03:50.474749Z",
+    "firstAccessTime": "2026-12-06T06:48:15.017134Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "6c8d533a-d76e-407f-bca8-3aafd6b9bfc2"
+      }
+    },
+    "name": "LOCK!",
+    "description": "A tactile Notebook Nostalgia 4-chit passing game inspired by 16 Parchi Thap, with Vs. Bots, Solo Speed-Run, and Online Multiplayer."
+  }, {
+    "lastAccessTime": "2026-12-06T06:02:56.527378Z",
+    "firstAccessTime": "2026-12-06T05:48:16.475531Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "224448eb-5a5b-43a6-b534-a6e751868d0f"
+      }
+    },
+    "name": "Infinity Learn Student Dashboard",
+    "description": "A comprehensive learning management platform providing personalized study resources, performance analytics, and interactive lessons for students."
+  }, {
+    "lastAccessTime": "2026-12-06T05:50:21.471220Z",
+    "firstAccessTime": "2026-11-20T12:53:40.814789Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "3e2da325-f8da-4475-a4a3-c62b99d37dd5"
+      }
+    },
+    "name": "LifeOS",
+    "description": "Smart student notes manager, formula library, PDF vault, and AI study assistant for Telangana Intermediate (MPC \u0026 BiPC) students.",
+    "runtimeType": 2
+  }, {
+    "lastAccessTime": "2026-11-20T09:52:05.702105Z",
+    "firstAccessTime": "2026-11-20T09:47:30.447675Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "7dd46738-cce7-4131-b9d2-5c6ed6f7282c"
+      }
+    },
+    "name": "LifeOS Student AI",
+    "description": "A premium AI-powered productivity suite for Indian MPC and BiPC students to master exams with intelligent study tools."
+  }, {
+    "lastAccessTime": "2026-11-15T05:47:08.284938Z",
+    "firstAccessTime": "2026-11-15T04:46:26.242458Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "518375e5-9fe3-444b-b9bb-ca5016723fec"
+      }
+    },
+    "name": "GrowthPartner — End-to-End Business Digital Growth",
+    "description": "Full-service digital growth partnership for local businesses: daily Instagram content, custom ad creatives, Meta \u0026 Google Ads, WhatsApp promotions, and mobile-first websites.",
+    "runtimeType": 1
+  }, {
+    "lastAccessTime": "2026-10-24T18:24:41.142527Z",
+    "firstAccessTime": "2026-10-24T16:57:21.672232Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "c7f33e33-19de-40d1-81eb-0faf959d2cf4"
+      }
+    },
+    "name": "Untitled"
+  }, {
+    "lastAccessTime": "2026-10-24T16:48:26.789479Z",
+    "firstAccessTime": "2026-10-24T16:48:26.789479Z",
+    "source": {
+      "sourceType": "BUNDLED",
+      "bundled": {
+        "id": "interactive-annual-report"
+      }
+    },
+    "name": "Interactive Annual Report",
+    "description": "Interactive 2026 Annual Impact Report for The Urban Hive Project, showcasing quantitative biodiversity data, rooftop apiary expansion across London, and qualitative community stories with fluid spring animations and editorial design."
+  }, {
+    "lastAccessTime": "2026-10-24T16:47:10.916793Z",
+    "firstAccessTime": "2026-08-26T08:38:17.201378Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "d49212a8-3b4c-4e81-b59e-568730ea67f5"
+      }
+    },
+    "name": "A.K. Construction NY",
+    "description": "Premier New York general contractor landing page with interactive 3D architectural showcase, before/after slider, cost estimator, and quote booking.",
+    "runtimeType": 1
+  }, {
+    "lastAccessTime": "2026-10-24T16:46:38.386466Z",
+    "firstAccessTime": "2026-08-26T10:45:20.465429Z",
+    "source": {
+      "sourceType": "BUNDLED",
+      "bundled": {
+        "id": "omni-product-studio"
+      }
+    },
+    "name": "Omni Product Studio",
+    "description": "Turn product photos into cinematic vibe reels with Gemini Omni Flash and Nano Banana Flash Lite. "
+  }, {
+    "lastAccessTime": "2026-08-26T11:31:36.648555Z",
+    "firstAccessTime": "2026-08-26T09:31:39.275585Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "20f0aa68-1e5b-4aed-b541-c4b0afceae28"
+      }
+    },
+    "name": "A\u0026K Construction NY",
+    "description": "Luxury structural engineering, masonry, and architectural master craftsmanship in New York.",
+    "runtimeType": 1
+  }, {
+    "lastAccessTime": "2026-08-26T11:10:51.333886Z",
+    "firstAccessTime": "2026-08-26T10:57:27.479808Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "2a2895f4-cb24-44ef-ba1f-9798645bedf5"
+      }
+    },
+    "name": "STRUCTURA - Heavy Infrastructure \u0026 Engineering",
+    "description": "Enterprise heavy civil, industrial construction, and structural engineering platform featuring project tracking, interactive 3D modeling, equipment fleet telemetry, and cost estimation."
+  }, {
+    "lastAccessTime": "2026-08-26T10:45:34.738466Z",
+    "firstAccessTime": "2026-08-26T10:45:08.176927Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "b40d445d-463d-4877-b1ee-a1b3f1de0a72"
+      }
+    },
+    "name": "UI Flow Pro",
+    "description": "Design custom app screens with image hotlinking and smooth navigation transitions to streamline your mobile user experience.",
+    "runtimeType": 1
+  }, {
+    "lastAccessTime": "2026-08-26T08:35:05.485855Z",
+    "firstAccessTime": "2026-08-23T16:05:24.111372Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "926be073-8bd4-4a59-85b4-d7d3405d2e9c"
+      }
+    },
+    "name": "Flappy Wings",
+    "description": "Arcade Flappy Bird game with realistic tap mechanics, progressive leveling system, customizable birds, parallax worlds, and local leaderboard.",
+    "runtimeType": 2
+  }, {
+    "lastAccessTime": "2026-08-23T15:55:43.248091Z",
+    "firstAccessTime": "2026-08-23T15:52:36.238845Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "b873c673-8b2f-44cb-883f-768c67a6d029"
+      }
+    },
+    "name": "Veo Video Studio",
+    "description": "Veo 3 AI Video Generation Studio with live camera controls, 3D neon sync aesthetics, prompt enhancement, and 16:9 / 9:16 video rendering."
+  }, {
+    "lastAccessTime": "2026-08-23T15:36:35.143191Z",
+    "firstAccessTime": "2026-08-23T15:26:57.622845Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "9894be3f-f400-4842-ad82-57c7891232a4"
+      }
+    },
+    "name": "GyanSathi - AI Knowledge Companion",
+    "description": "An intelligent AI-powered study companion, doubt solver, mock test generator, flashcard system, and curriculum planner for students and competitive exam aspirants.",
+    "runtimeType": 1
+  }, {
+    "lastAccessTime": "2026-07-17T16:11:56.488055Z",
+    "firstAccessTime": "2026-07-17T16:11:56.488055Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "dc60f3dd-cc7a-4c3b-88f2-a643bce305f5"
+      }
+    },
+    "name": "Untitled",
+    "description": "Generated by Gemini."
+  }]
+}

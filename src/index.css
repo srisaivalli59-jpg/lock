@@ -1,0 +1,1492 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Permanent Marker", "Marker Felt", "Comic Sans MS", Impact, cursive, sans-serif;
+    --font-ui: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-hand: "Shantell Sans", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --ink: #1c1917;
+    --ink-muted: #57534e;
+    --paper: #fdfcf7;
+    --paper-shade: #f5f2e6;
+    --rule-blue: rgba(96, 165, 250, 0.34);
+    --margin-pink: rgba(244, 114, 182, 0.56);
+    --stamp-red: #dc2626;
+    --stamp-blue: #1d4ed8;
+    --sticky-yellow: #fef3c7;
+    --sticky-blue: #e0f2fe;
+    --sticky-pink: #fce7f3;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-ui);
+    color: var(--ink);
+    background-color: #7c5130;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  [role="tab"],
+  [role="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .pencil-btn,
+  .pencil-btn-ink,
+  .chit-paper {
+    border-radius: 12px;
+  }
+
+  .chit-back {
+    border-radius: 5px;
+  }
+
+  .sticky-note,
+  .sticky-note-blue,
+  .sticky-note-pink {
+    border-radius: 16px;
+  }
+}
+
+.smooth-touch-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.font-display,
+.font-marker {
+  font-family: var(--font-display);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dynamic Layered Desk Themes (Classic Notebook, Chalkboard, Midnight Desk) */
+.desk-backdrop {
+  --parallax-x: 0px;
+  --parallax-y: 0px;
+  transition: background-color 280ms ease;
+}
+
+.desk-theme-classic {
+  --paper: #fdfcf7;
+  --paper-right: #fbf9f1;
+  --rule-blue: rgba(96, 165, 250, 0.34);
+  --margin-pink: rgba(244, 114, 182, 0.56);
+  background-color: #8b5a34;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 240, 210, 0.16) 0%, rgba(42, 23, 10, 0.45) 100%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(65, 36, 14, 0.08) 0px,
+      rgba(65, 36, 14, 0.08) 3px,
+      transparent 3px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      88deg,
+      rgba(255, 224, 180, 0.06) 0px,
+      rgba(255, 224, 180, 0.06) 6px,
+      transparent 6px,
+      transparent 38px
+    ),
+    linear-gradient(180deg, #9b683e 0%, #7d4f2c 55%, #693f21 100%);
+}
+
+.desk-theme-chalkboard {
+  --paper: #faf8ef;
+  --paper-right: #f4f1e6;
+  --rule-blue: rgba(45, 138, 104, 0.28);
+  --margin-pink: rgba(217, 119, 6, 0.48);
+  background-color: #1c352b;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(167, 243, 208, 0.08) 0%, rgba(10, 24, 19, 0.58) 100%),
+    repeating-linear-gradient(
+      -12deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 2px,
+      transparent 2px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      78deg,
+      rgba(220, 252, 231, 0.02) 0px,
+      rgba(220, 252, 231, 0.02) 4px,
+      transparent 4px,
+      transparent 42px
+    ),
+    linear-gradient(180deg, #244537 0%, #1b362b 58%, #13271f 100%);
+}
+
+.desk-theme-midnight {
+  --paper: #f7f4ec;
+  --paper-right: #f1ede2;
+  --rule-blue: rgba(99, 102, 241, 0.28);
+  --margin-pink: rgba(225, 29, 72, 0.42);
+  background-color: #141c2f;
+  background-image:
+    radial-gradient(ellipse at 50% 28%, rgba(254, 240, 199, 0.14) 0%, rgba(10, 15, 30, 0.72) 78%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.03) 0px,
+      rgba(148, 163, 184, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(180deg, #1d2945 0%, #141d33 55%, #0d1323 100%);
+}
+
+/* Unlockable Notebook Paper Skins (Lv. 3 Graph Paper, Lv. 6 Exam Answer Sheet, Lv. 10 Backbench Doodle Edition) */
+.desk-theme-graph {
+  --paper: #f8fbff;
+  --paper-right: #f1f6fc;
+  --rule-blue: rgba(56, 189, 248, 0.34);
+  --margin-pink: rgba(14, 116, 144, 0.46);
+  background-color: #1e3a5f;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(186, 230, 253, 0.14) 0%, rgba(12, 26, 48, 0.65) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(125, 211, 252, 0.06) 0px,
+      rgba(125, 211, 252, 0.06) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(125, 211, 252, 0.06) 0px,
+      rgba(125, 211, 252, 0.06) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    linear-gradient(180deg, #234772 0%, #193454 58%, #10243b 100%);
+}
+
+.desk-theme-graph .notebook-paper {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 28px,
+      var(--margin-pink) 28px,
+      var(--margin-pink) 29.5px,
+      transparent 29.5px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 23px,
+      rgba(14, 165, 233, 0.24) 23px,
+      rgba(14, 165, 233, 0.24) 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 23px,
+      rgba(14, 165, 233, 0.24) 23px,
+      rgba(14, 165, 233, 0.24) 24px
+    );
+}
+
+.desk-theme-exam {
+  --paper: #fdfaf0;
+  --paper-right: #f7f3e4;
+  --rule-blue: rgba(71, 85, 105, 0.32);
+  --margin-pink: rgba(185, 28, 28, 0.62);
+  background-color: #5c4033;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(254, 243, 199, 0.14) 0%, rgba(28, 19, 14, 0.56) 100%),
+    linear-gradient(180deg, #6e4e3e 0%, #553b2e 55%, #3e2a20 100%);
+}
+
+.desk-theme-doodle {
+  --paper: #fffdf5;
+  --paper-right: #faf6e8;
+  --rule-blue: rgba(124, 58, 237, 0.26);
+  --margin-pink: rgba(217, 119, 6, 0.56);
+  background-color: #4c1d95;
+  background-image:
+    radial-gradient(ellipse at 50% 32%, rgba(253, 230, 138, 0.16) 0%, rgba(24, 10, 48, 0.68) 100%),
+    linear-gradient(180deg, #5b21b6 0%, #3b147a 58%, #240b4c 100%);
+}
+
+.desk-ambient-glow {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 250, 235, 0.08) 0%,
+    transparent 62%
+  );
+  transform: translate3d(var(--parallax-x), var(--parallax-y), 0);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.desk-doodle-layer {
+  transform: translate3d(calc(var(--parallax-x) * 0.7), calc(var(--parallax-y) * 0.7), 0);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Warm Classroom Wooden Desk Backdrop (legacy fallback class) */
+.wooden-desk {
+  background-color: #8b5a34;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 240, 210, 0.14) 0%, rgba(42, 23, 10, 0.42) 100%),
+    linear-gradient(180deg, #9b683e 0%, #7d4f2c 55%, #693f21 100%);
+}
+
+/* Crisp White Ruled School Notebook Paper (theme-aware rules + gentle ambient sheen) */
+.notebook-paper {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 28px,
+      var(--margin-pink) 28px,
+      var(--margin-pink) 29.5px,
+      transparent 29.5px,
+      transparent 32px,
+      var(--margin-pink) 32px,
+      var(--margin-pink) 33px,
+      transparent 33px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 27px,
+      var(--rule-blue) 27px,
+      var(--rule-blue) 28px
+    );
+  background-position: 0 0, 0 12px;
+}
+
+@media (min-width: 768px) {
+  .notebook-paper {
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent 44px,
+        var(--margin-pink) 44px,
+        var(--margin-pink) 45.5px,
+        transparent 45.5px,
+        transparent 48px,
+        var(--margin-pink) 48px,
+        var(--margin-pink) 49px,
+        transparent 49px
+      ),
+      repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 27px,
+        var(--rule-blue) 27px,
+        var(--rule-blue) 28px
+      );
+  }
+}
+
+.notebook-paper-right {
+  background-color: var(--paper-right, #fbf9f1);
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 27px,
+    var(--rule-blue) 27px,
+    var(--rule-blue) 28px
+  );
+  background-position: 0 12px;
+}
+
+/* Torn Paper Bottom Header */
+.torn-header {
+  background-color: #fffef9;
+  position: relative;
+  border-bottom: 2px dashed rgba(28, 25, 23, 0.22);
+  box-shadow: 0 3px 0 rgba(28, 25, 23, 0.08);
+}
+
+/* Hand-Drawn Graphite Pencil Shaded Button — Mechanical Hard-Shadow Physics */
+.pencil-btn {
+  background-color: #fefce8;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(28, 25, 23, 0.045) 0px,
+    rgba(28, 25, 23, 0.045) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  border: 2.5px solid #1c1917;
+  box-shadow: 3px 3px 0px #1c1917;
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+.pencil-btn:hover:not(:disabled) {
+  transform: translate3d(-1px, -1px, 0);
+  box-shadow: 4px 4px 0px #1c1917;
+}
+
+.pencil-btn:active:not(:disabled) {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 1px 1px 0px #1c1917;
+}
+
+.pencil-btn-ink {
+  background-color: #1c1917;
+  color: #fdfcf7;
+  border: 2.5px solid #1c1917;
+  box-shadow: 3px 3px 0px #57534e;
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+.pencil-btn-ink:hover:not(:disabled) {
+  transform: translate3d(-1px, -1px, 0);
+  box-shadow: 4px 4px 0px #57534e;
+}
+
+.pencil-btn-ink:active:not(:disabled) {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 1px 1px 0px #57534e;
+}
+
+/* Mechanical Hard-Shadow Physics for Notebook Tabs, Topic Hub Cards & Setup Controls */
+.notebook-tap-card {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+.notebook-tap-card:active:not(:disabled) {
+  transform: translate3d(2px, 2px, 0) !important;
+  box-shadow: 1px 1px 0px #1c1917 !important;
+}
+
+/* Large Central Pencil-Shaded LOCK! Button */
+.lock-center-btn {
+  background-color: #f4f1e6;
+  background-image:
+    repeating-linear-gradient(
+      -35deg,
+      rgba(28, 25, 23, 0.09) 0px,
+      rgba(28, 25, 23, 0.09) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    radial-gradient(circle at 35% 30%, #ffffff 0%, #ebe6d5 100%);
+  border: 4px solid #1c1917;
+  box-shadow: 0 7px 0 #1c1917, 0 10px 18px rgba(28, 25, 23, 0.2);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lock-center-btn:hover:not(:disabled) {
+  transform: scale(1.03);
+}
+
+.lock-center-btn:active:not(:disabled) {
+  transform: translateY(4px) scale(0.97);
+  box-shadow: 0 3px 0 #1c1917, 0 4px 8px rgba(28, 25, 23, 0.18);
+}
+
+.lock-slap-open {
+  background-color: #dc2626;
+  background-image:
+    repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.12) 0px,
+      rgba(255, 255, 255, 0.12) 3px,
+      transparent 3px,
+      transparent 9px
+    );
+  border: 4px solid #7f1d1d;
+  color: #fffef9;
+  box-shadow: 0 7px 0 #7f1d1d, 0 0 0 6px rgba(220, 38, 38, 0.25);
+  animation: slap-pulse 0.55s ease-in-out infinite alternate;
+}
+
+/* Folded Paper Chit ("Parchi") */
+.chit-paper {
+  background-color: #fffef9;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(240, 235, 218, 0.12) 48%,
+      rgba(28, 25, 23, 0.1) 49.5%,
+      rgba(255, 255, 255, 0.7) 51%,
+      rgba(245, 240, 224, 0.45) 100%
+    );
+  border: 2.5px solid #1c1917;
+  box-shadow: 3px 4px 0 rgba(28, 25, 23, 0.85);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.chit-back {
+  background-color: #f3efe0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(28, 25, 23, 0.08) 0px,
+      rgba(28, 25, 23, 0.08) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    linear-gradient(
+      180deg,
+      transparent 48%,
+      rgba(28, 25, 23, 0.16) 50%,
+      transparent 52%
+    );
+  border: 2px solid #1c1917;
+  box-shadow: 2px 2px 0 rgba(28, 25, 23, 0.7);
+}
+
+/* Pinned Sticky Note */
+.sticky-note {
+  background-color: var(--sticky-yellow);
+  border: 2px solid #1c1917;
+  box-shadow: 3px 4px 0 rgba(28, 25, 23, 0.22);
+}
+
+.sticky-note-blue {
+  background-color: var(--sticky-blue);
+  border: 2px solid #1c1917;
+  box-shadow: 3px 4px 0 rgba(28, 25, 23, 0.22);
+}
+
+.sticky-note-pink {
+  background-color: var(--sticky-pink);
+  border: 2px solid #1c1917;
+  box-shadow: 3px 4px 0 rgba(28, 25, 23, 0.22);
+}
+
+/* Rubber Ink Stamp Animations */
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+.animate-stamp {
+  animation: stamp-slam 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slap-pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes bluff-lunge {
+  0% {
+    opacity: 0;
+    transform: translateY(38px) scale(0.8);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+}
+
+.animate-bluff-lunge {
+  animation: bluff-lunge 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes table-shake-jiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-7px) rotate(-0.8deg); }
+  40% { transform: translateX(7px) rotate(0.8deg); }
+  60% { transform: translateX(-5px) rotate(-0.5deg); }
+  80% { transform: translateX(4px) rotate(0.4deg); }
+}
+
+.animate-table-shake {
+  animation: table-shake-jiggle 360ms ease-in-out;
+}
+
+@keyframes chit-pass-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-18deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06) rotate(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85) rotate(14deg);
+  }
+}
+
+.animate-chit-pass {
+  animation: chit-pass-pop 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Slow-Drifting Ambient Desk Doodles (compositor-only transform + opacity) */
+@keyframes desk-drift-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(14px, -16px, 0) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+@keyframes desk-drift-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(5deg);
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate3d(-14px, 14px, 0) rotate(-6deg);
+    opacity: 0.96;
+  }
+}
+
+@keyframes desk-drift-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(10px, 12px, 0) rotate(12deg);
+    opacity: 0.95;
+  }
+}
+
+.desk-doodle {
+  will-change: transform, opacity;
+}
+
+.desk-drift-a {
+  animation: desk-drift-float-a 22s ease-in-out infinite;
+}
+
+.desk-drift-b {
+  animation: desk-drift-float-b 27s ease-in-out infinite;
+}
+
+.desk-drift-c {
+  animation: desk-drift-float-c 31s ease-in-out infinite;
+}
+
+/* Gameplay-Reactive Rush Final-0.7s Edge Glow */
+@keyframes rush-edge-glow-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.rush-urgent-edge-pulse {
+  box-shadow: inset 0 0 68px 10px rgba(220, 38, 38, 0.34);
+  animation: rush-edge-glow-pulse 420ms ease-in-out infinite;
+  will-change: opacity;
+}
+
+.rush-urgent-edge-static {
+  box-shadow: inset 0 0 54px 8px rgba(220, 38, 38, 0.24);
+}
+
+/* Expanding Hand-Drawn Ink Ripple Wave on LOCK! / FAKE LOCK! / Table Shake */
+@keyframes ink-ripple-expand {
+  0% {
+    transform: scale(0.18);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.ink-ripple-ring {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  border-width: 5px;
+  border-style: dashed;
+  animation: ink-ripple-expand 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.ink-ripple-ring-delayed {
+  border-style: solid;
+  border-width: 3px;
+  animation-delay: 85ms;
+}
+
+.ink-ripple-lock {
+  border-color: rgba(16, 185, 129, 0.72);
+}
+
+.ink-ripple-bluff {
+  border-color: rgba(245, 158, 11, 0.72);
+}
+
+.ink-ripple-penalty {
+  border-color: rgba(220, 38, 38, 0.76);
+}
+
+.ink-ripple-shake {
+  border-color: rgba(37, 99, 235, 0.75);
+}
+
+/* Subtle Desk Micro-Shake on Table Shake */
+@keyframes desk-micro-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-4px, 2px, 0); }
+  50% { transform: translate3d(4px, -2px, 0); }
+  75% { transform: translate3d(-2px, 1px, 0); }
+}
+
+.animate-desk-micro-shake {
+  animation: desk-micro-shake 340ms ease-in-out;
+}
+
+/* Cinematic 3.6s Intro: 3D Notebook Perspective, Cover Texture, Whirl & Sheen */
+.intro-3d-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.intro-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.intro-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.intro-notebook-cover {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1px);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+}
+
+@keyframes intro-whirl-rotate {
+  0% {
+    transform: rotate(0deg) scale(0.84);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: rotate(360deg) scale(1.06);
+    opacity: 0.55;
+  }
+}
+
+.intro-whirl-spin {
+  animation: intro-whirl-rotate 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes intro-sheen-pass {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.intro-sheen-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.75) 45%,
+    rgba(254, 240, 138, 0.65) 55%,
+    transparent 100%
+  );
+  animation: intro-sheen-pass 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes intro-slap-recoil-shake {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  16% { transform: translate3d(-7px, 5px, 0) rotate(-0.8deg); }
+  34% { transform: translate3d(6px, -4px, 0) rotate(0.7deg); }
+  52% { transform: translate3d(-4px, 3px, 0) rotate(-0.4deg); }
+  74% { transform: translate3d(3px, -2px, 0) rotate(0.25deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+.intro-slap-recoil {
+  animation: intro-slap-recoil-shake 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Adaptive Aspect-Ratio Viewport Shell & Safe-Area Support (9:20, 3:4, 16:9, 21:9) */
+.app-viewport-shell {
+  width: 100%;
+  max-width: 100dvw;
+  min-height: 100dvh;
+}
+
+.intro-safe-stage {
+  width: 100dvw;
+  height: 100dvh;
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+}
+
+.intro-notebook-sheet {
+  width: min(92dvw, clamp(304px, 76vmin, 720px));
+  min-height: clamp(320px, 52dvh, 460px);
+}
+
+.intro-skip-safe {
+  bottom: max(1rem, calc(0.75rem + env(safe-area-inset-bottom)));
+  right: max(1rem, calc(0.75rem + env(safe-area-inset-right)));
+}
+
+/* Organic Morphing Liquid-Ink Ambient Blobs & Viscous THAP! Ripples */
+@keyframes intro-blob-morph-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(38px, -24px, 0) scale(1.14, 0.88) rotate(14deg);
+  }
+  66% {
+    transform: translate3d(-22px, 32px, 0) scale(0.9, 1.12) rotate(-10deg);
+  }
+}
+
+@keyframes intro-blob-morph-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(-44px, -28px, 0) scale(0.88, 1.16) rotate(-16deg);
+  }
+  75% {
+    transform: translate3d(26px, 22px, 0) scale(1.12, 0.9) rotate(12deg);
+  }
+}
+
+@keyframes intro-blob-morph-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-34px, 42px, 0) scale(1.22, 0.84);
+  }
+}
+
+.intro-liquid-blob-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-blob-morph-a 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.intro-liquid-blob-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-blob-morph-b 7.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.intro-liquid-blob-c {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-blob-morph-c 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes intro-viscous-ripple-wave {
+  0% {
+    transform: scale(0.28);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.intro-viscous-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: r 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-viscous-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-viscous-ripple-wave 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.intro-viscous-ripple-delayed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-viscous-ripple-wave 760ms cubic-bezier(0.16, 1, 0.3, 1) 90ms forwards;
+  will-change: transform, opacity;
+}
+
+/* Multi-Lobed Liquid Ink Wave Wipe into Live TitleScreen */
+@keyframes intro-liquid-wave-sweep {
+  0% {
+    transform: translate3d(0, 100%, 0) scaleY(1.1);
+    opacity: 0.96;
+  }
+  44% {
+    transform: translate3d(0, -10%, 0) scaleY(1.02);
+    opacity: 0.98;
+  }
+  100% {
+    transform: translate3d(0, -122%, 0) scaleY(0.92);
+    opacity: 0;
+  }
+}
+
+.intro-liquid-wave-curtain {
+  animation: intro-liquid-wave-sweep 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Tactile Crimson Rubber-Stamp Primary CTA & Highlighter-Amber Bluff Button */
+.crimson-stamp-btn {
+  background-color: #b91c1c;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 42%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 2px,
+      transparent 2px,
+      transparent 7px
+    );
+  color: #fffef9;
+  border: 2.5px solid #1c1917;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.26),
+    4px 4px 0px #1c1917;
+  transition:
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease;
+}
+
+.crimson-stamp-btn:hover:not(:disabled) {
+  background-color: #991b1b;
+  transform: translate3d(-1px, -1px, 0);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    5px 5px 0px #1c1917;
+}
+
+.crimson-stamp-btn:active:not(:disabled) {
+  transform: translate3d(3px, 3px, 0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    1px 1px 0px #1c1917;
+}
+
+.amber-bluff-btn {
+  background-color: #fde68a;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 48%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(180, 83, 9, 0.06) 0px,
+      rgba(180, 83, 9, 0.06) 2px,
+      transparent 2px,
+      transparent 7px
+    );
+  color: #1c1917;
+  border: 2.5px solid #1c1917;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    3px 3px 0px #1c1917;
+  transition:
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease;
+}
+
+.amber-bluff-btn:hover:not(:disabled) {
+  background-color: #fcd34d;
+  transform: translate3d(-1px, -1px, 0);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    4px 4px 0px #1c1917;
+}
+
+.amber-bluff-btn:active:not(:disabled) {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    1px 1px 0px #1c1917;
+}
+
+/* Tactile Dog-Eared Folded Top-Right Corner on Parchis (Pure CSS, Zero Heavy Blurs) */
+.chit-dog-ear {
+  position: relative;
+}
+
+.chit-dog-ear::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(
+    225deg,
+    rgba(28, 25, 23, 0.14) 0%,
+    rgba(28, 25, 23, 0.14) 47%,
+    #ebe5d1 50%,
+    #f9f6ea 100%
+  );
+  border-left: 1.5px solid rgba(28, 25, 23, 0.36);
+  border-bottom: 1.5px solid rgba(28, 25, 23, 0.36);
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 5px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Dynamic Duplicate Match-Set Highlighter Glow (2 or 3 matching chits with #facc15 outer glow) */
+.chit-match-glow-2 {
+  border-color: #f59e0b !important;
+  box-shadow:
+    3px 4px 0 rgba(28, 25, 23, 0.85),
+    0 0 0 2px #fbbf24,
+    0 0 14px rgba(250, 204, 21, 0.62);
+}
+
+.chit-match-glow-3 {
+  border-color: #d97706 !important;
+  background-color: #fffbeb;
+  box-shadow:
+    3px 4px 0 rgba(28, 25, 23, 0.9),
+    0 0 0 2.5px #fbbf24,
+    0 0 18px rgba(250, 204, 21, 0.82);
+}
+
+/* Urgent Pulse on LOCK! Rubber-Stamp CTA when 4-of-a-kind Ready */
+@keyframes lock-ready-pulse-anim {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.32),
+      4px 4px 0px #1c1917,
+      0 0 0 0 rgba(220, 38, 38, 0.48);
+  }
+  100% {
+    transform: scale(1.028);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.38),
+      4px 4px 0px #1c1917,
+      0 0 0 7px rgba(220, 38, 38, 0.16);
+  }
+}
+
+.lock-ready-pulse {
+  animation: lock-ready-pulse-anim 0.62s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Compact Masking-Tape Daily Challenge Strip */
+.masking-tape-strip {
+  background-color: rgba(254, 243, 199, 0.9);
+  background-image: repeating-linear-gradient(
+    -30deg,
+    rgba(180, 83, 9, 0.045) 0px,
+    rgba(180, 83, 9, 0.045) 3px,
+    transparent 3px,
+    transparent 10px
+  );
+  border: 1.5px dashed rgba(120, 113, 108, 0.72);
+  box-shadow: 2px 2px 0 rgba(28, 25, 23, 0.16);
+}
+
+/* Clockwise Folded Chit Glide Along Center Pass Ring */
+@keyframes clockwise-chit-orbit {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--orbit-start, -20deg)) translateY(-54px) rotate(12deg) scale(0.72);
+  }
+  20% {
+    opacity: 1;
+    transform: rotate(calc(var(--orbit-start, -20deg) + 28deg)) translateY(-54px) rotate(6deg) scale(1.06);
+  }
+  80% {
+    opacity: 1;
+    transform: rotate(calc(var(--orbit-start, -20deg) + 86deg)) translateY(-54px) rotate(-6deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--orbit-start, -20deg) + 115deg)) translateY(-54px) rotate(-14deg) scale(0.74);
+  }
+}
+
+.clockwise-orbit-chit {
+  animation: clockwise-chit-orbit 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Lightweight Comic Speech Bubble Entrance */
+@keyframes doodle-bubble-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.doodle-bubble-pop {
+  animation: doodle-bubble-in 210ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Miniature Bot Folded Chit Pass Dip Animation */
+@keyframes bot-mini-chit-dip {
+  0% {
+    transform: translateY(0) rotate(var(--mini-rot, 0deg)) scale(1);
+  }
+  42% {
+    transform: translateY(7px) rotate(calc(var(--mini-rot, 0deg) + 12deg)) scale(0.92);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(0) rotate(var(--mini-rot, 0deg)) scale(1);
+    opacity: 1;
+  }
+}
+
+.bot-chit-dip {
+  animation: bot-mini-chit-dip 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+/* User Reduced Motion Toggle OR System Prefers-Reduced-Motion */
+[data-reduced-motion="true"] .desk-drift-a,
+[data-reduced-motion="true"] .desk-drift-b,
+[data-reduced-motion="true"] .desk-drift-c,
+[data-reduced-motion="true"] .animate-stamp,
+[data-reduced-motion="true"] .animate-bluff-lunge,
+[data-reduced-motion="true"] .animate-table-shake,
+[data-reduced-motion="true"] .animate-desk-micro-shake,
+[data-reduced-motion="true"] .animate-chit-pass,
+[data-reduced-motion="true"] .lock-slap-open,
+[data-reduced-motion="true"] .lock-ready-pulse,
+[data-reduced-motion="true"] .clockwise-orbit-chit,
+[data-reduced-motion="true"] .doodle-bubble-pop,
+[data-reduced-motion="true"] .bot-chit-dip,
+[data-reduced-motion="true"] .ink-ripple-ring,
+[data-reduced-motion="true"] .rush-urgent-edge-pulse,
+[data-reduced-motion="true"] .intro-whirl-spin,
+[data-reduced-motion="true"] .intro-sheen-sweep,
+[data-reduced-motion="true"] .intro-slap-recoil,
+[data-reduced-motion="true"] .intro-liquid-blob-a,
+[data-reduced-motion="true"] .intro-liquid-blob-b,
+[data-reduced-motion="true"] .intro-liquid-blob-c,
+[data-reduced-motion="true"] .intro-viscous-ripple,
+[data-reduced-motion="true"] .intro-viscous-ripple-delayed,
+[data-reduced-motion="true"] .intro-liquid-wave-curtain,
+[data-reduced-motion="true"] .title-cue-arrow {
+  animation: none !important;
+}
+
+[data-reduced-motion="true"] .title-scroll-container {
+  scroll-behavior: auto;
+}
+
+[data-reduced-motion="true"] .pencil-btn:hover:not(:disabled),
+[data-reduced-motion="true"] .pencil-btn:active:not(:disabled),
+[data-reduced-motion="true"] .pencil-btn-ink:hover:not(:disabled),
+[data-reduced-motion="true"] .pencil-btn-ink:active:not(:disabled),
+[data-reduced-motion="true"] .crimson-stamp-btn:hover:not(:disabled),
+[data-reduced-motion="true"] .crimson-stamp-btn:active:not(:disabled),
+[data-reduced-motion="true"] .amber-bluff-btn:hover:not(:disabled),
+[data-reduced-motion="true"] .amber-bluff-btn:active:not(:disabled),
+[data-reduced-motion="true"] .notebook-tap-card:active:not(:disabled),
+[data-reduced-motion="true"] .lock-center-btn:hover:not(:disabled),
+[data-reduced-motion="true"] .lock-center-btn:active:not(:disabled) {
+  transform: none !important;
+  transition: background-color 120ms ease, opacity 120ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-drift-a,
+  .desk-drift-b,
+  .desk-drift-c,
+  .animate-stamp,
+  .animate-bluff-lunge,
+  .animate-table-shake,
+  .animate-desk-micro-shake,
+  .animate-chit-pass,
+  .lock-slap-open,
+  .lock-ready-pulse,
+  .clockwise-orbit-chit,
+  .doodle-bubble-pop,
+  .bot-chit-dip,
+  .ink-ripple-ring,
+  .rush-urgent-edge-pulse,
+  .intro-whirl-spin,
+  .intro-sheen-sweep,
+  .intro-slap-recoil,
+  .intro-liquid-blob-a,
+  .intro-liquid-blob-b,
+  .intro-liquid-blob-c,
+  .intro-viscous-ripple,
+  .intro-viscous-ripple-delayed,
+  .intro-liquid-wave-curtain,
+  .title-cue-arrow {
+    animation: none !important;
+  }
+
+  .title-scroll-container {
+    scroll-behavior: auto;
+  }
+
+  .pencil-btn:hover:not(:disabled),
+  .pencil-btn:active:not(:disabled),
+  .pencil-btn-ink:hover:not(:disabled),
+  .pencil-btn-ink:active:not(:disabled),
+  .crimson-stamp-btn:hover:not(:disabled),
+  .crimson-stamp-btn:active:not(:disabled),
+  .amber-bluff-btn:hover:not(:disabled),
+  .amber-bluff-btn:active:not(:disabled),
+  .notebook-tap-card:active:not(:disabled),
+  .lock-center-btn:hover:not(:disabled),
+  .lock-center-btn:active:not(:disabled) {
+    transform: none !important;
+    transition: background-color 120ms ease, opacity 120ms ease !important;
+  }
+}
+
+/* ============================================================================
+   2D Unskippable 3.0s Boot-Screen Intro (Flat Vintage Ruled Notebook Page)
+   ============================================================================ */
+
+.boot-intro-paper {
+  background-color: #f2ede0;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent calc(5.5dvh - 1px),
+      rgba(155, 180, 195, 0.48) calc(5.5dvh - 1px),
+      rgba(155, 180, 195, 0.48) 5.5dvh
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      #f2ede0 42%,
+      #ece5d4 76%,
+      #e5ddc8 100%
+    );
+}
+
+.boot-intro-margin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12%;
+  width: 5px;
+  pointer-events: none;
+  border-left: 1px solid rgba(215, 95, 95, 0.55);
+  border-right: 1px solid rgba(215, 95, 95, 0.55);
+}
+
+@media (max-width: 640px), (orientation: portrait) and (max-width: 767px) {
+  .boot-intro-margin {
+    left: 8%;
+  }
+}
+
+/* Phase 1 & 2a (0.00s - 0.75s): 10 Radial Charcoal Ink Strokes Converge & Vanish */
+@keyframes boot-radial-stroke-run {
+  0% {
+    opacity: 0.95;
+    transform: translateX(var(--stroke-start-x)) scaleX(0.62) scaleY(1.06);
+  }
+  29.3% {
+    /* 0.22s: Rounded thick tips shoot ~30% inward from viewport borders */
+    opacity: 1;
+    transform: translateX(var(--stroke-poke-x)) scaleX(1) scaleY(1);
+  }
+  60% {
+    /* 0.45s: Outer tails detach as fine needle points racing inward */
+    opacity: 1;
+    transform: translateX(var(--stroke-detach-x)) scaleX(0.88) scaleY(0.76);
+  }
+  94% {
+    /* 0.705s: Shrink sharply from both ends into thin slivers */
+    opacity: 0.35;
+    transform: translateX(var(--stroke-vanish-x)) scaleX(0.14) scaleY(0.08);
+  }
+  100% {
+    /* 0.75s: Completely vanished */
+    opacity: 0;
+    transform: translateX(var(--stroke-vanish-x)) scaleX(0.02) scaleY(0.01);
+  }
+}
+
+.boot-radial-stroke {
+  transform-box: fill-box;
+  transform-origin: 58% 50%;
+  animation: boot-radial-stroke-run 750ms linear 0ms 1 both;
+  will-change: transform, opacity;
+}
+
+/* Phase 2b (0.42s - 0.78s): Dry-Brush "LOCK!" Materializes Dead Center */
+@keyframes boot-wordmark-snap {
+  0% {
+    opacity: 0;
+    transform: scale(1.16, 0.9);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(0.97, 1.03);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.015, 0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+}
+
+.boot-wordmark-reveal {
+  transform-box: fill-box;
+  transform-origin: 50% 52%;
+  animation: boot-wordmark-snap 360ms cubic-bezier(0.16, 1, 0.3, 1) 420ms 1 both;
+  will-change: transform, opacity;
+}
+
+/* Phase 3a (0.92s - 1.55s): Ring 1 pops around "!" then expands, thins & vanishes */
+@keyframes boot-ring-bang-anim {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+    stroke-width: 11px;
+  }
+  12.7% {
+    /* 1.00s: Full pop around "!" */
+    opacity: 1;
+    transform: scale(1.15);
+    stroke-width: 10.5px;
+  }
+  36.5% {
+    /* 1.15s: Hold brief beat before outward fade */
+    opacity: 0.96;
+    transform: scale(1.17);
+    stroke-width: 10px;
+  }
+  58% {
+    /* ~1.28s: Expanding & overlapping Ring 2 */
+    opacity: 0.56;
+    transform: scale(1.32);
+    stroke-width: 6.5px;
+  }
+  100% {
+    /* 1.55s: Completely faded */
+    opacity: 0;
+    transform: scale(1.48);
+    stroke-width: 2.5px;
+  }
+}
+
+.boot-ring-bang {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: boot-ring-bang-anim 630ms cubic-bezier(0.22, 1, 0.36, 1) 920ms 1 both;
+  will-change: transform, opacity;
+}
+
+/* Phase 3b (1.00s - 1.35s): Ring 2 expands smoothly behind O & C, then freezes dead-still */
+@keyframes boot-ring-hero-anim {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  55% {
+    /* ~1.19s: Briefly overlapping Ring 1 */
+    opacity: 0.94;
+    transform: scale(0.95);
+  }
+  100% {
+    /* 1.35s: Locked static at 1.0 through 3.00s */
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.boot-ring-hero {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: boot-ring-hero-anim 350ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms 1 both;
+  will-change: transform, opacity;
+}
+
+.boot-hero-stage {
+  width: clamp(276px, 78vmin, 660px);
+  max-width: 86dvw;
+  height: auto;
+}
+
+/* Single-Screen Zero-Scroll Home Layout */
+
+.title-scroll-container {
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior-y: contain;
+}
+
+.title-snap-section {
+  scroll-snap-align: start;
+}
+
+.title-home-section {
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-top: max(clamp(0.6rem, 1.8dvh, 1.25rem), env(safe-area-inset-top));
+  padding-bottom: max(clamp(0.6rem, 1.8dvh, 1.25rem), env(safe-area-inset-bottom));
+}
+
+@keyframes paper-art-shimmer-pulse {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+.paper-art-shimmer {
+  background: linear-gradient(
+    135deg,
+    rgba(234, 224, 200, 0.55) 0%,
+    rgba(250, 245, 232, 0.9) 50%,
+    rgba(225, 214, 188, 0.55) 100%
+  );
+  border: 1px dashed rgba(120, 113, 108, 0.35);
+  animation: paper-art-shimmer-pulse 1.3s ease-in-out infinite;
+}
+
+/* Guarantee light-parchment #fdfaf2 card faces across ALL themes so mix-blend-multiply watercolor art is always crisp */
+.chit-paper {
+  background-color: #fdfaf2 !important;
+  color: #1c1917;
+}
+
+@media (max-height: 660px) {
+  .title-home-section {
+    padding-top: max(0.45rem, env(safe-area-inset-top));
+    padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+  }
+
+  .title-home-hero {
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+  }
+
+  .title-home-lockup {
+    max-width: clamp(190px, 31dvh, 265px);
+  }
+
+  .title-home-chits {
+    margin-top: 0.4rem;
+  }
+
+  .title-home-chit {
+    height: 76px;
+    width: 60px;
+  }
+
+  .title-home-actions {
+    margin-top: 0.5rem;
+  }
+}
+
